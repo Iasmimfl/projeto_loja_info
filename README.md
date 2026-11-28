@@ -1,87 +1,49 @@
-# ApiProdutos
+# API Produtos - Loja de Informática
 
-API REST de cadastro de produtos feita com Spring Boot, JPA e SQLite.
+API REST desenvolvida em Spring Boot com persistência em PostgreSQL para gerenciamento de produtos de uma loja de informática.
 
-Atividade da disciplina **Programação para Internet 2** - Análise e Desenvolvimento de Sistemas, Módulo 4  
-Instituto Federal do Piauí (IFPI) - Campus Corrente  
-Professor: Misael Costa  
-Aluno: Mauro Gutemberg Magalhães Barros  
+## Disciplina e Instituição
+- **Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas (ADS)
+- **Disciplina:** Programação para Internet II (ADS.24)
+- **Instituição:** Instituto Federal do Piauí (IFPI) - Campus Corrente
+- **Professor:** Prof. Dr. Misael Costa Júnior
 
-## Tecnologias
+## Integrantes
+- Iasmim Ferreira de Lima
+- Karine Rodrigues Fialho
 
-- Java 27
-- Spring Boot 4.1.1 (Web MVC + Data JPA)
-- SQLite (arquivo em `data/apiProdutos.db`)
+## Tecnologias Utilizadas
+- Java
+- Spring Boot (Spring Web, Spring Data JPA)
+- PostgreSQL
 - Maven
 
-## Como executar
+## Funcionalidades Concluídas
+- Migração da persistência de H2 para PostgreSQL (`produtosdb`).
+- Cadastro de produtos (`POST /produtos`).
+- Listagem completa de produtos (`GET /produtos`).
+- Consulta de produto por ID com tratamento de erro 404 (`GET /produtos/{id}`).
+- Atualização de produto existente (`PUT /produtos/{id}`).
+- Exclusão de produto com retorno HTTP 204 e validação 404 (`DELETE /produtos/{id}`).
+- Personalização da entidade `Produto` para o contexto de loja de informática com os atributos `marca`, `modelo` e `quantidade`.
+- Consultas extras de estoque baixo (`GET /produtos/estoque-baixo`) e busca por nome (`GET /produtos/busca?nome=`).
 
-```bash
-./mvnw spring-boot:run
-```
+## Endpoints Principais
 
-A API sobe em `http://localhost:8080`. As tabelas são criadas automaticamente
+| Método | Endpoint | Descrição |
+| :--- | :--- | :--- |
+| `POST` | `/produtos` | Cadastra um novo produto |
+| `GET` | `/produtos` | Lista todos os produtos cadastrados |
+| `GET` | `/produtos/{id}` | Busca um produto pelo ID |
+| `PUT` | `/produtos/{id}` | Atualiza os dados de um produto |
+| `DELETE` | `/produtos/{id}` | Remove um produto pelo ID |
+| `GET` | `/produtos/estoque-baixo` | Lista produtos com quantidade menor que 5 |
+| `GET` | `/produtos/busca?nome=` | Busca produtos pelo nome |
 
-## Modelo
-
-```json
-{
-  "id": 1,
-  "nome": "Teclado",
-  "categoria": "Periféricos",
-  "preco": 150.0
-  "destaque" : true
-}
-```
-
-## Endpoints
-
-Base: `/produtos`
-
-| Método | Rota | Descrição |
-| --- | --- | --- |
-| GET | `/produtos` | Lista todos os produtos |
-| GET | `/produtos/{id}` | Busca produto por id |
-| GET | `/produtos/nome/{nome}` | Busca produto por nome |
-| GET | `/produtos/categoria/{categoria}` | Lista produtos de uma categoria |
-| GET | `/produtos/preco?minPreco=10&maxPreco=100` | Lista produtos em uma faixa de preço |
-| GET | `/produtos/destaque` | Lista produtos em destaque |
-| POST | `/produtos` | Cadastra um produto |
-| POST | `/produtos/lista` | Cadastra vários produtos |
-| PUT | `/produtos` | Atualiza um produto (id no corpo) |
-| DELETE | `/produtos/{id}` | Remove produto por id |
-| DELETE | `/produtos/nome/{nome}` | Remove produto por nome |
-| DELETE | `/produtos/preco?minPreco=10&maxPreco=100` | Remove produtos em uma faixa de preço |
-
-## Collection do Postman
-
-O arquivo [`ApiProdutos.postman_collection.json`](ApiProdutos.postman_collection.json)
-contém uma collection do Postman com todos os endpoints já prontos (apontando para
-`http://localhost:8080`).
-
-## Exemplos
-
-Cadastrar um produto:
-
-```bash
-curl -X POST http://localhost:8080/produtos \
-  -H "Content-Type: application/json" \
-  -d '{"nome":"Teclado","categoria":"Periféricos","preco":150.0}'
-```
-
-Listar todos:
-
-```bash
-curl http://localhost:8080/produtos
-```
-
-## Estrutura
-
-```
-src/main/java/api/produtos/ifpi/ApiProdutos/
-├── controller/   ProdutoController — rotas REST
-├── services/     ProdutoServices — interface de serviço
-├── impl/         ProdutoImpl — regras de negócio
-├── repository/   ProdutoRepository — acesso a dados (JPA)
-└── model/        Produto — entidade
-```
+## Como Executar
+1. Crie o banco de dados `produtosdb` no PostgreSQL.
+2. Configure o usuário e senha em `src/main/resources/application.properties`.
+3. Execute a aplicação:
+   ```bash
+   ./mvnw spring-boot:run
+   

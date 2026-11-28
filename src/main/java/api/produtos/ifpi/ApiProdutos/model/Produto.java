@@ -9,60 +9,44 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "produtos")
 public class Produto {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nome;
     private String categoria;
-    private double preco;
+    private Double preco;
     private Boolean destaque;
+    private Integer quantidade;
+    private String marca;
+    private String modelo;
 
-    public Produto() {
-    }
+    protected Produto() {}
 
-    public Produto(String nome, String categoria, double preco) {
+    public Produto(String nome, String categoria, Double preco, Boolean destaque, Integer quantidade, String marca, String modelo) {
         this.nome = nome;
         this.categoria = categoria;
         this.preco = preco;
-    }
-
-    // geters and setters
-    
-    public Long getId() {
-        return id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public String getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
-    }
-
-    public double getPreco() {
-        return preco;
-    }
-
-    public void setPreco(double preco) {
-        this.preco = preco;
-    }
-
-    public void setDestaque(Boolean destaque) {
         this.destaque = destaque;
+        this.quantidade = quantidade;
+        this.marca = marca;
+        this.modelo = modelo;
     }
 
-    public Boolean getDestaque() {
-        return destaque;
-    }
+    public Long getId() { return id; }
+    public String getNome() { return nome; }
+    public String getCategoria() { return categoria; }
+    public Double getPreco() { return preco; }
+    public Boolean getDestaque() { return destaque; }
+    public Integer getQuantidade() { return quantidade; }
+    public String getMarca() { return marca; }
+    public String getModelo() { return modelo; }
 
-
+    public void setNome(String nome) { this.nome = nome; }
+    public void setCategoria(String categoria) { this.categoria = categoria; }
+    public void setPreco(Double preco) { this.preco = preco; }
+    public void setDestaque(Boolean destaque) { this.destaque = destaque; }
+    public void setQuantidade(Integer quantidade) { this.quantidade = quantidade; }
+    public void setMarca(String marca) { this.marca = marca; }
+    public void setModelo(String modelo) { this.modelo = modelo; }
 }
